@@ -1,1 +1,208 @@
-<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Aula IA · Pizarra universal</title><link rel="stylesheet" href="style.css"><script defer src="vendor/tex-svg.js"></script><header><img src="assets/logo-carol.png"><b>Pizarra universal</b><button id="open">Abrir PDF / HTML / imagen</button><input id="file" type="file" multiple accept=".pdf,.html,.htm,.png,.jpg,.jpeg,.json" hidden><button id="new">+ Pizarra</button><button id="save">Guardar sesión</button><button id="print">Exportar PDF</button><button id="full">Pantalla completa</button></header><nav id="tabs"></nav><section id="tools"><button data-tool="pen">Lápiz</button><button data-tool="erase">Goma</button><button data-tool="marker">Subrayador</button><button data-tool="hand">Mano</button><button data-tool="line">Línea</button><button data-tool="rect">Rectángulo</button><button data-tool="circle">Círculo</button><input id="color" type="color" value="#245ad0"><input id="width" type="range" min="1" max="24" value="3"><button id="undo">↶</button><button id="redo">↷</button><button id="clear">Limpiar</button><button id="add">+ Página</button><button id="minus">−</button><button id="fit">Ajustar ancho</button><button id="plus">+</button></section><main id="view"><div id="pages"></div></main><footer id="status">Listo</footer><script type="module" src="app.js"></script></html>
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+    <meta charset="utf-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <!-- Mantener el modo claro en todos los dispositivos -->
+    <meta name="color-scheme" content="only light">
+    <meta name="theme-color" content="#20283e">
+
+    <title>Aula IA · Pizarra universal</title>
+
+    <!-- Estilos de la aplicación -->
+    <link rel="stylesheet" href="style.css?v=2">
+
+    <!-- Motor de fórmulas matemáticas -->
+    <script defer src="vendor/tex-svg.js"></script>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         CABECERA PRINCIPAL
+         ===================================== -->
+
+    <header>
+
+        <img src="assets/logo-carol.png"
+             alt="Logo Carol">
+
+        <b>Pizarra universal</b>
+
+        <button id="open">
+            Abrir PDF / HTML / imagen
+        </button>
+
+        <input
+            id="file"
+            type="file"
+            multiple
+            accept=".pdf,.html,.htm,.png,.jpg,.jpeg,.json"
+            hidden
+        >
+
+        <button id="new">
+            + Pizarra
+        </button>
+
+        <button id="save">
+            Guardar sesión
+        </button>
+
+        <button id="print">
+            Exportar PDF
+        </button>
+
+        <button id="full">
+            Pantalla completa
+        </button>
+
+    </header>
+
+
+    <!-- =====================================
+         PESTAÑAS DE DOCUMENTOS
+         ===================================== -->
+
+    <nav id="tabs"></nav>
+
+
+    <!-- =====================================
+         BARRA DE HERRAMIENTAS
+         ===================================== -->
+
+    <section id="tools">
+
+        <!-- Herramientas de escritura -->
+
+        <button data-tool="pen">
+            Lápiz
+        </button>
+
+        <button data-tool="erase">
+            Goma
+        </button>
+
+        <button data-tool="marker">
+            Subrayador
+        </button>
+
+        <button data-tool="hand">
+            Mano
+        </button>
+
+
+        <!-- Figuras geométricas -->
+
+        <button data-tool="line">
+            Línea
+        </button>
+
+        <button data-tool="rect">
+            Rectángulo
+        </button>
+
+        <button data-tool="circle">
+            Círculo
+        </button>
+
+
+        <!-- Selector de color -->
+
+        <input
+            id="color"
+            type="color"
+            value="#245ad0"
+            title="Color del lápiz"
+            aria-label="Color del lápiz"
+        >
+
+
+        <!-- Grosor del trazo -->
+
+        <input
+            id="width"
+            type="range"
+            min="1"
+            max="24"
+            value="3"
+            title="Grosor del trazo"
+            aria-label="Grosor del trazo"
+        >
+
+
+        <!-- Historial de anotaciones -->
+
+        <button id="undo" title="Deshacer">
+            ↶
+        </button>
+
+        <button id="redo" title="Rehacer">
+            ↷
+        </button>
+
+        <button id="clear">
+            Limpiar
+        </button>
+
+
+        <!-- Gestión de páginas -->
+
+        <button id="add">
+            + Página
+        </button>
+
+
+        <!-- Controles de zoom -->
+
+        <button id="minus" title="Reducir zoom">
+            −
+        </button>
+
+        <button id="fit">
+            Ajustar ancho
+        </button>
+
+        <button id="plus" title="Aumentar zoom">
+            +
+        </button>
+
+    </section>
+
+
+    <!-- =====================================
+         PIZARRA PRINCIPAL
+         ===================================== -->
+
+    <main id="view">
+
+        <div id="pages"></div>
+
+    </main>
+
+
+    <!-- =====================================
+         BARRA DE ESTADO
+         ===================================== -->
+
+    <footer id="status">
+        Listo
+    </footer>
+
+
+    <!-- =====================================
+         MOTOR PRINCIPAL DE LA APLICACIÓN
+         ===================================== -->
+
+    <script type="module" src="app.js"></script>
+
+</body>
+
+</html>
