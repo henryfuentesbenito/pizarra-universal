@@ -1,1 +1,269 @@
-*{box-sizing:border-box}body{margin:0;height:100dvh;display:flex;flex-direction:column;background:#20283e;color:#eef;font:14px system-ui}header,nav,section,footer{display:flex;align-items:center;gap:6px;padding:8px;flex-wrap:wrap}header img{width:45px;background:white;border-radius:5px}header b{margin-right:auto;font-size:18px}button{background:#394666;color:white;border:1px solid #596585;border-radius:6px;padding:8px;cursor:pointer}button.active,button:hover{background:#7954c9}nav{background:#171d30}main{flex:1;overflow:auto;background:#b9c1d1}#pages{display:flex;flex-direction:column;align-items:center;min-width:max-content;gap:16px;padding:16px}.page{position:relative;background:white;color:#182033;overflow:hidden;flex:none;box-shadow:0 3px 12px #0003}.page.selected{outline:2px solid #7954c9}.base,.ink{position:absolute;inset:0;width:100%;height:100%}.ink{touch-action:none}.content{padding:32px;font-size:22px;line-height:1.5;transform-origin:top left}.content img{max-width:100%}body.hand .ink{pointer-events:none}#width{width:75px}@media print{body{display:block;height:auto}header,nav,section,footer{display:none}main{overflow:visible;background:white}#pages{display:block;padding:0}.page{break-after:page;outline:none!important;box-shadow:none;margin:auto;max-width:100%;print-color-adjust:exact}@page{size:landscape;margin:5mm}}
+
+/* =========================================
+   AULA IA - PIZARRA UNIVERSAL
+   Diseño uniforme para PC, tablet y móvil
+   ========================================= */
+
+:root {
+    color-scheme: only light;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: only light;
+    background-color: #20283e;
+}
+
+body {
+    margin: 0;
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background-color: #20283e;
+    color: #eef;
+    font: 14px system-ui;
+    color-scheme: only light;
+}
+
+/* =========================================
+   BARRAS DE HERRAMIENTAS
+   ========================================= */
+
+header,
+nav,
+section,
+footer {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px;
+    flex-wrap: wrap;
+}
+
+header img {
+    width: 45px;
+    background: #ffffff;
+    border-radius: 5px;
+}
+
+header b {
+    margin-right: auto;
+    font-size: 18px;
+}
+
+/* =========================================
+   BOTONES
+   ========================================= */
+
+button {
+    background-color: #394666;
+    color: #ffffff;
+    border: 1px solid #596585;
+    border-radius: 6px;
+    padding: 8px;
+    cursor: pointer;
+    color-scheme: only light;
+}
+
+button.active,
+button:hover {
+    background-color: #7954c9;
+}
+
+nav {
+    background-color: #171d30;
+}
+
+/* =========================================
+   ÁREA PRINCIPAL DE TRABAJO
+   ========================================= */
+
+main {
+    flex: 1;
+    overflow: auto;
+    background-color: #b9c1d1 !important;
+    color-scheme: only light;
+}
+
+#pages {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: max-content;
+    gap: 16px;
+    padding: 16px;
+}
+
+/* =========================================
+   PÁGINAS Y PIZARRA
+   ========================================= */
+
+.page {
+    position: relative;
+    background-color: #ffffff !important;
+    color: #182033 !important;
+    color-scheme: only light;
+    overflow: hidden;
+    flex: none;
+    box-shadow: 0 3px 12px #0003;
+}
+
+.page.selected {
+    outline: 2px solid #7954c9;
+}
+
+/* =========================================
+   CAPAS DEL DOCUMENTO Y ANOTACIONES
+   ========================================= */
+
+.base,
+.ink {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.base {
+    color: #182033;
+    color-scheme: only light;
+}
+
+.ink {
+    touch-action: none;
+    background-color: transparent !important;
+    color-scheme: only light;
+}
+
+/* =========================================
+   CONTENIDO HTML
+   ========================================= */
+
+.content {
+    padding: 32px;
+    font-size: 22px;
+    line-height: 1.5;
+    transform-origin: top left;
+    color: #182033 !important;
+    color-scheme: only light;
+}
+
+.content img {
+    max-width: 100%;
+}
+
+/* =========================================
+   HERRAMIENTA MANO
+   ========================================= */
+
+body.hand .ink {
+    pointer-events: none;
+}
+
+/* =========================================
+   CONTROL DEL GROSOR
+   ========================================= */
+
+#width {
+    width: 75px;
+}
+
+/* =========================================
+   PROTECCIÓN CONTRA EL MODO OSCURO
+   ========================================= */
+
+@media (prefers-color-scheme: dark) {
+
+    :root,
+    html,
+    body {
+        color-scheme: only light;
+    }
+
+    html,
+    body {
+        background-color: #20283e;
+        color: #eef;
+    }
+
+    nav {
+        background-color: #171d30;
+    }
+
+    button {
+        background-color: #394666;
+        color: #ffffff;
+    }
+
+    button.active,
+    button:hover {
+        background-color: #7954c9;
+    }
+
+    main {
+        background-color: #b9c1d1 !important;
+    }
+
+    .page {
+        background-color: #ffffff !important;
+        color: #182033 !important;
+    }
+
+    .content,
+    .base {
+        color: #182033 !important;
+    }
+
+    .ink {
+        background-color: transparent !important;
+    }
+}
+
+/* =========================================
+   IMPRESIÓN Y EXPORTACIÓN PDF
+   ========================================= */
+
+@media print {
+
+    body {
+        display: block;
+        height: auto;
+        background-color: #ffffff;
+    }
+
+    header,
+    nav,
+    section,
+    footer {
+        display: none;
+    }
+
+    main {
+        overflow: visible;
+        background-color: #ffffff !important;
+    }
+
+    #pages {
+        display: block;
+        padding: 0;
+    }
+
+    .page {
+        break-after: page;
+        outline: none !important;
+        box-shadow: none;
+        margin: auto;
+        max-width: 100%;
+        background-color: #ffffff !important;
+        print-color-adjust: exact;
+        -webkit-print-color-adjust: exact;
+    }
+
+    @page {
+        size: landscape;
+        margin: 5mm;
+    }
+}
